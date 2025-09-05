@@ -1,0 +1,999 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/backgroundColor"
+    android:paddingHorizontal="16dp"
+    android:paddingTop="@dimen/_20dp"
+    app:layout_constraintCircleRadius="20dp">
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardView"
+        android:layout_width="@dimen/_48dp"
+        android:layout_height="@dimen/_48dp"
+        android:layout_margin="@dimen/_4dp"
+        app:cardBackgroundColor="@android:color/transparent"
+        app:cardCornerRadius="@dimen/_12dp"
+        app:cardElevation="0dp"
+        app:cardPreventCornerOverlap="false"
+        app:cardUseCompatPadding="true"
+        app:layout_constraintBaseline_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/jerry" />
+    </androidx.cardview.widget.CardView>
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="21dp"
+        android:layout_marginStart="@dimen/_8dp"
+        android:fontFamily="@font/ibmplexsansarabic_bold"
+        android:text="Hi, Jerry 👋🏻"
+        android:textColor="@color/_1f1f1e"
+        android:textSize="@dimen/_14sp"
+        app:layout_constraintStart_toEndOf="@+id/cardView"
+        app:layout_constraintTop_toTopOf="@+id/cardView" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="21dp"
+        android:fontFamily="@font/ibmplexsansarabic_regular"
+        android:text="Which Tom do you want to buy?"
+        android:textColor="@color/a5a6a4"
+        android:textSize="@dimen/_12sp"
+        app:layout_constraintStart_toStartOf="@+id/textView"
+        app:layout_constraintTop_toBottomOf="@+id/textView" />
+
+
+    <FrameLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <Button
+            android:layout_width="@dimen/_40dp"
+            android:layout_height="@dimen/_40dp"
+            android:layout_margin="@dimen/_8dp"
+            android:background="@drawable/notification_button_design"
+            android:drawableStart="@drawable/ic_notification"
+            android:padding="@dimen/_8dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/cardView" />
+
+        <TextView
+            android:id="@+id/badge"
+            android:layout_width="@dimen/_14dp"
+            android:layout_height="@dimen/_14dp"
+            android:layout_gravity="end|top"
+            android:layout_margin="4dp"
+            android:background="@drawable/badge_background"
+            android:fontFamily="@font/ibmplexsansarabic_medium"
+            android:gravity="center"
+            android:text="3"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#FFFFFF"
+            android:textSize="10sp" />
+    </FrameLayout>
+
+
+    <!--second row                -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/search_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_12dp"
+        app:layout_constraintTop_toBottomOf="@id/cardView"
+        tools:layout_editor_absoluteX="16dp">
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/searchCard"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            app:cardBackgroundColor="@android:color/white"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/filterButton"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="12dp">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="Search Icon"
+                    android:src="@drawable/search_normal"
+                    android:tint="@color/text_tint" />
+
+                <EditText
+                    android:id="@+id/searchEditText"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@android:color/transparent"
+                    android:fontFamily="@font/ibmplexsansarabic_regular"
+                    android:hint="Search about tom ..."
+                    android:paddingStart="8dp"
+                    android:singleLine="true"
+                    android:textColorHint="#969799"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <ImageButton
+            android:id="@+id/filterButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="@dimen/_8dp"
+            android:background="@drawable/filter_button_background"
+            android:contentDescription="Filter"
+            android:src="@drawable/filter_horizontal__1_"
+            android:tint="@android:color/white"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/searchCard"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    <!--third raw        -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/buyTom"
+        android:layout_width="match_parent"
+        android:layout_height="116dp"
+        android:clipChildren="false"
+        app:layout_constraintEnd_toEndOf="@+id/search_row"
+        app:layout_constraintStart_toStartOf="@+id/search_row"
+        app:layout_constraintTop_toBottomOf="@+id/search_row">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="@dimen/_24dp"
+
+            android:background="@drawable/gradient_background"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:paddingStart="@dimen/_12dp"
+            android:paddingTop="@dimen/_12dp">
+
+
+            <ImageView
+                android:layout_width="115dp"
+                android:layout_height="108dp"
+                android:layout_gravity="top|end"
+                android:src="@drawable/tom1"
+                android:translationX="-2dp"
+                android:translationY="-1dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <TextView
+                android:id="@+id/textView5"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/ibmplexsansarabic_semibold"
+                android:text="Buy 1 Tom and get 2 for free"
+                android:textColor="@color/white"
+                android:textFontWeight="600"
+                android:textSize="@dimen/_16sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/textView4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/ibmplexsansarabic_regular"
+                android:text="Adopt Tom! (Free Fail-Free\n Guarantee)"
+                android:textColor="#FFFFFFCC"
+                android:textFontWeight="400"
+                android:textSize="@dimen/_12sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/textView5" />
+
+
+            <FrameLayout
+                android:layout_width="150dp"
+                android:layout_height="150dp"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:rotation="0"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ellipse_1"
+                    android:translationX="70dp"
+                    android:translationY="-2dp" />
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="110dp"
+                    android:rotation="1"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ellipse_2"
+                    android:translationX="90dp"
+                    android:translationY="-2dp" />
+
+            </FrameLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!--    forth line -->
+
+    <LinearLayout
+        android:id="@+id/cheapTomSection"
+        android:layout_width="match_parent"
+        android:layout_height="30dp"
+        android:layout_marginTop="@dimen/_24dp"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toBottomOf="@id/buyTom">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:fontFamily="@font/ibmplexsansarabic_semibold"
+            android:gravity="center_vertical"
+            android:text="Cheap tom section"
+            android:textColor="#1F1F1E"
+            android:textSize="@dimen/_20dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:fontFamily="@font/ibmplexsansarabic_medium"
+            android:gravity="center_vertical"
+            android:text="View all"
+            android:textColor="#03578A"
+            android:textSize="@dimen/_12sp" />
+
+        <ImageView
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="@dimen/_4dp"
+            android:src="@drawable/arrow_right" />
+
+    </LinearLayout>
+
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:clipChildren="false"
+        android:clipToOutline="false"
+        android:clipToPadding="false"
+        android:orientation="vertical"
+        android:paddingTop="32dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cheapTomSection">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <!-- First Row -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/first_row"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:clipToPadding="false"
+                android:clipChildren="false"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/sport_tom"
+                    android:layout_width="160dp"
+                    android:layout_height="219dp"
+                    android:background="@drawable/tom_card"
+                    android:clipToPadding="false"
+                    android:padding="@dimen/_8dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent">
+
+                    <ImageView
+                        android:id="@+id/imageView"
+                        android:layout_width="94dp"
+                        android:layout_height="100dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/sport_tom"
+                        android:translationY="-25dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/textView3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:fontFamily="@font/ibmplexsansarabic_semibold"
+                        android:gravity="center_vertical"
+                        android:text="Sport Tom"
+                        android:textColor="#1F1F1E"
+                        android:textSize="@dimen/_18sp"
+                        android:translationY="-10dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/imageView" />
+
+                    <TextView
+                        android:id="@+id/textView2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="54dp"
+                        android:layout_gravity="center"
+                        android:fontFamily="@font/ibmplexsansarabic_regular"
+                        android:gravity="center_vertical"
+                        android:translationY="-23dp"
+                        android:text="He runs 1 meter... trips\n over his boot."
+                        android:textColor="#969799"
+                        android:textSize="@dimen/_12sp"
+                        app:layout_constraintEnd_toEndOf="@+id/textView3"
+                        app:layout_constraintHorizontal_bias="0.505"
+                        app:layout_constraintStart_toStartOf="@+id/textView3"
+                        app:layout_constraintTop_toBottomOf="@+id/textView3" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:translationY="-12dp"
+                        app:layout_constraintEnd_toEndOf="@+id/textView2"
+                        app:layout_constraintStart_toStartOf="@+id/textView2"
+                        app:layout_constraintTop_toBottomOf="@+id/textView2">
+
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="106dp"
+                            android:layout_height="30dp"
+                            android:layout_gravity="start"
+                            app:cardBackgroundColor="#E9F6FB"
+                            app:cardCornerRadius="8dp"
+                            app:cardElevation="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toStartOf="@+id/filterButton"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:layout_width="16dp"
+                                    android:layout_height="16dp"
+                                    android:layout_marginStart="10dp"
+                                    android:src="@drawable/money_bag_01"
+                                    android:tint="#03578A" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="4dp"
+                                    android:fontFamily="@font/ibmplexsansarabic_medium"
+                                    android:text="5 3 cheeses"
+                                    android:textColor="#03578A"
+                                    android:textSize="@dimen/_12sp" />
+                            </LinearLayout>
+                        </androidx.cardview.widget.CardView>
+
+                        <Button
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="@dimen/_8dp"
+                            android:background="@drawable/shoping_design"
+                            android:drawableStart="@drawable/add_to_cart_icon"
+                            android:drawableTint="#03578A"
+                            android:paddingStart="7dp" />
+                    </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="160dp"
+                    android:layout_height="219dp"
+                    android:layout_marginStart="16dp"
+                    android:background="@drawable/tom_card"
+                    android:clipToPadding="false"
+                    android:padding="@dimen/_8dp"
+                    app:layout_constraintStart_toEndOf="@id/sport_tom"
+                    app:layout_constraintTop_toTopOf="@id/sport_tom"
+                    app:layout_constraintBottom_toBottomOf="@id/sport_tom"
+                    app:layout_constraintEnd_toEndOf="parent">
+
+                    <ImageView
+                        android:id="@+id/lover"
+                        android:layout_width="94dp"
+                        android:layout_height="100dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/tom_with_lover"
+                        android:translationY="-25dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/lover_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:fontFamily="@font/ibmplexsansarabic_semibold"
+                        android:gravity="center_vertical"
+                        android:text="Tom the lover"
+                        android:textColor="#1F1F1E"
+                        android:textSize="@dimen/_18sp"
+                        android:translationY="-10dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/lover" />
+
+                    <TextView
+                        android:id="@+id/lover_description"
+                        android:layout_width="wrap_content"
+                        android:layout_height="54dp"
+                        android:fontFamily="@font/ibmplexsansarabic_regular"
+                        android:gravity="center"
+                        android:text="He loves one-sidedly... and is beaten by the other side."
+                        android:textColor="#969799"
+                        android:textSize="@dimen/_12sp"
+                        android:translationY="-14dp"
+                        app:layout_constraintEnd_toEndOf="@+id/lover_title"
+                        app:layout_constraintHorizontal_bias="0.505"
+                        app:layout_constraintStart_toStartOf="@+id/lover_title"
+                        app:layout_constraintTop_toBottomOf="@+id/lover_title" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:translationY="-12dp"
+                        app:layout_constraintEnd_toEndOf="@+id/lover_description"
+                        app:layout_constraintStart_toStartOf="@+id/lover_description"
+                        app:layout_constraintTop_toBottomOf="@+id/lover_description">
+
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="106dp"
+                            android:layout_height="30dp"
+                            android:layout_gravity="start"
+                            app:cardBackgroundColor="#E9F6FB"
+                            app:cardCornerRadius="8dp"
+                            app:cardElevation="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toStartOf="@+id/filterButton"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:layout_width="16dp"
+                                    android:layout_height="16dp"
+                                    android:layout_marginStart="10dp"
+                                    android:src="@drawable/money_bag_01"
+                                    android:tint="#03578A" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="4dp"
+                                    android:fontFamily="@font/ibmplexsansarabic_medium"
+                                    android:text="5  cheeses"
+                                    android:textColor="#03578A"
+                                    android:textSize="@dimen/_12sp" />
+                            </LinearLayout>
+                        </androidx.cardview.widget.CardView>
+
+                        <Button
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="@dimen/_8dp"
+                            android:background="@drawable/shoping_design"
+                            android:drawableStart="@drawable/add_to_cart_icon"
+                            android:drawableTint="#03578A"
+                            android:paddingStart="7dp" />
+                    </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Second Row -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/second_row"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:clipToPadding="false"
+                android:clipChildren="false"
+                android:paddingTop="28dp"
+                android:layout_marginBottom="@dimen/_12dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/first_row">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/tom_the_bomb_card"
+                    android:layout_width="160dp"
+                    android:layout_height="219dp"
+                    android:background="@drawable/tom_card"
+                    android:clipToPadding="false"
+                    android:padding="@dimen/_8dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent">
+
+                    <ImageView
+                        android:id="@+id/tomThebomb"
+                        android:layout_width="94dp"
+                        android:layout_height="100dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/tom_the_bomb"
+                        android:translationY="-25dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tom_the_bomb_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:fontFamily="@font/ibmplexsansarabic_semibold"
+                        android:gravity="center_vertical"
+                        android:text="Tom the bomb"
+                        android:textColor="#1F1F1E"
+                        android:textSize="@dimen/_18sp"
+                        android:translationY="-10dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/tomThebomb" />
+
+                    <TextView
+                        android:id="@+id/tom_the_bomb_description"
+                        android:layout_width="wrap_content"
+                        android:layout_height="54dp"
+                        android:layout_gravity="center"
+                        android:fontFamily="@font/ibmplexsansarabic_regular"
+                        android:gravity="center_vertical"
+                        android:translationY="-23dp"
+                        android:text="He runs 1 meter... trips\n over his boot."
+                        android:textColor="#969799"
+                        android:textSize="@dimen/_12sp"
+                        app:layout_constraintEnd_toEndOf="@+id/tom_the_bomb_title"
+                        app:layout_constraintHorizontal_bias="0.505"
+                        app:layout_constraintStart_toStartOf="@+id/tom_the_bomb_title"
+                        app:layout_constraintTop_toBottomOf="@+id/tom_the_bomb_title" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:translationY="-12dp"
+                        app:layout_constraintEnd_toEndOf="@+id/tom_the_bomb_description"
+                        app:layout_constraintStart_toStartOf="@+id/tom_the_bomb_description"
+                        app:layout_constraintTop_toBottomOf="@+id/tom_the_bomb_description">
+
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="106dp"
+                            android:layout_height="30dp"
+                            android:layout_gravity="start"
+                            app:cardBackgroundColor="#E9F6FB"
+                            app:cardCornerRadius="8dp"
+                            app:cardElevation="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toStartOf="@+id/filterButton"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:layout_width="16dp"
+                                    android:layout_height="16dp"
+                                    android:layout_marginStart="10dp"
+                                    android:src="@drawable/money_bag_01"
+                                    android:tint="#03578A" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="4dp"
+                                    android:fontFamily="@font/ibmplexsansarabic_medium"
+                                    android:text="5 3 cheeses"
+                                    android:textColor="#03578A"
+                                    android:textSize="@dimen/_12sp" />
+                            </LinearLayout>
+                        </androidx.cardview.widget.CardView>
+
+                        <Button
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="@dimen/_8dp"
+                            android:background="@drawable/shoping_design"
+                            android:drawableStart="@drawable/add_to_cart_icon"
+                            android:drawableTint="#03578A"
+                            android:paddingStart="7dp" />
+                    </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/spy_tom_card"
+                    android:layout_width="160dp"
+                    android:layout_height="219dp"
+                    android:background="@drawable/tom_card"
+                    android:clipToPadding="false"
+                    android:padding="@dimen/_8dp"
+                    android:layout_marginStart="@dimen/_16dp"
+                    app:layout_constraintStart_toEndOf="@+id/tom_the_bomb_card"
+                    app:layout_constraintTop_toTopOf="@+id/tom_the_bomb_card"
+                    app:layout_constraintBottom_toBottomOf="@+id/tom_the_bomb_card"
+                    app:layout_constraintEnd_toEndOf="parent">
+
+                    <ImageView
+                        android:id="@+id/spy_tom"
+                        android:layout_width="94dp"
+                        android:layout_height="100dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/spy_tom"
+                        android:translationY="-25dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/spy_tom_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:fontFamily="@font/ibmplexsansarabic_semibold"
+                        android:gravity="center_vertical"
+                        android:text="Spy Tom"
+                        android:textColor="#1F1F1E"
+                        android:textSize="@dimen/_18sp"
+                        android:translationY="-10dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/spy_tom" />
+
+                    <TextView
+                        android:id="@+id/spy_tom_title_description"
+                        android:layout_width="wrap_content"
+                        android:layout_height="54dp"
+                        android:fontFamily="@font/ibmplexsansarabic_regular"
+                        android:gravity="center"
+                        android:text="Disguises itself as a table."
+                        android:textColor="#969799"
+                        android:textSize="@dimen/_12sp"
+                        android:translationY="-30dp"
+                        app:layout_constraintEnd_toEndOf="@+id/spy_tom_title"
+                        app:layout_constraintHorizontal_bias="0.505"
+                        app:layout_constraintStart_toStartOf="@+id/spy_tom_title"
+                        app:layout_constraintTop_toBottomOf="@+id/spy_tom_title" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:translationY="-12dp"
+                        app:layout_constraintEnd_toEndOf="@+id/spy_tom_title_description"
+                        app:layout_constraintStart_toStartOf="@+id/spy_tom_title_description"
+                        app:layout_constraintTop_toBottomOf="@+id/spy_tom_title_description">
+
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="106dp"
+                            android:layout_height="30dp"
+                            android:layout_gravity="start"
+                            app:cardBackgroundColor="#E9F6FB"
+                            app:cardCornerRadius="8dp"
+                            app:cardElevation="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toStartOf="@+id/filterButton"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:layout_width="16dp"
+                                    android:layout_height="16dp"
+                                    android:layout_marginStart="10dp"
+                                    android:src="@drawable/money_bag_01"
+                                    android:tint="#03578A" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="4dp"
+                                    android:fontFamily="@font/ibmplexsansarabic_medium"
+                                    android:text="5  cheeses"
+                                    android:textColor="#03578A"
+                                    android:textSize="@dimen/_12sp" />
+                            </LinearLayout>
+                        </androidx.cardview.widget.CardView>
+
+                        <Button
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="@dimen/_8dp"
+                            android:background="@drawable/shoping_design"
+                            android:drawableStart="@drawable/add_to_cart_icon"
+                            android:drawableTint="#03578A"
+                            android:paddingStart="7dp" />
+                    </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Third Row -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/third_row"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:clipToPadding="false"
+                android:clipChildren="false"
+                android:paddingTop="28dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/second_row"
+                app:layout_constraintBottom_toBottomOf="parent">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/frozen_tom_card"
+                    android:layout_width="160dp"
+                    android:layout_height="219dp"
+                    android:background="@drawable/tom_card"
+                    android:clipToPadding="false"
+                    android:padding="@dimen/_8dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent">
+
+                    <ImageView
+                        android:id="@+id/frozen_tom"
+                        android:layout_width="94dp"
+                        android:layout_height="100dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/frozen_tom"
+                        android:translationY="-25dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/frozen_tom_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:fontFamily="@font/ibmplexsansarabic_semibold"
+                        android:gravity="center_vertical"
+                        android:text="Frozen Tom"
+                        android:textColor="#1F1F1E"
+                        android:textSize="@dimen/_18sp"
+                        android:translationY="-10dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/frozen_tom" />
+
+                    <TextView
+                        android:id="@+id/frozen_tom_description"
+                        android:layout_width="wrap_content"
+                        android:layout_height="54dp"
+                        android:layout_gravity="center"
+                        android:fontFamily="@font/ibmplexsansarabic_regular"
+                        android:gravity="center_vertical"
+                        android:translationY="-23dp"
+                        android:text="He was chasing Jerry, he froze after the first look"
+                        android:textColor="#969799"
+                        android:textSize="@dimen/_12sp"
+                        app:layout_constraintEnd_toEndOf="@+id/frozen_tom_title"
+                        app:layout_constraintHorizontal_bias="0.505"
+                        app:layout_constraintStart_toStartOf="@+id/frozen_tom_title"
+                        app:layout_constraintTop_toBottomOf="@+id/frozen_tom_title" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:translationY="-12dp"
+                        app:layout_constraintEnd_toEndOf="@+id/frozen_tom_description"
+                        app:layout_constraintStart_toStartOf="@+id/frozen_tom_description"
+                        app:layout_constraintTop_toBottomOf="@+id/frozen_tom_description">
+
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="106dp"
+                            android:layout_height="30dp"
+                            android:layout_gravity="start"
+                            app:cardBackgroundColor="#E9F6FB"
+                            app:cardCornerRadius="8dp"
+                            app:cardElevation="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toStartOf="@+id/filterButton"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:layout_width="16dp"
+                                    android:layout_height="16dp"
+                                    android:layout_marginStart="10dp"
+                                    android:src="@drawable/money_bag_01"
+                                    android:tint="#03578A" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="4dp"
+                                    android:fontFamily="@font/ibmplexsansarabic_medium"
+                                    android:text="5 3 cheeses"
+                                    android:textColor="#03578A"
+                                    android:textSize="@dimen/_12sp" />
+                            </LinearLayout>
+                        </androidx.cardview.widget.CardView>
+
+                        <Button
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="@dimen/_8dp"
+                            android:background="@drawable/shoping_design"
+                            android:drawableStart="@drawable/add_to_cart_icon"
+                            android:drawableTint="#03578A"
+                            android:paddingStart="7dp" />
+                    </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/sleeping_tom_card"
+                    android:layout_width="160dp"
+                    android:layout_height="219dp"
+                    android:background="@drawable/tom_card"
+                    android:clipToPadding="false"
+                    android:padding="@dimen/_8dp"
+                    android:layout_marginStart="@dimen/_16dp"
+                    app:layout_constraintStart_toEndOf="@+id/frozen_tom_card"
+                    app:layout_constraintTop_toTopOf="@+id/frozen_tom_card"
+                    app:layout_constraintBottom_toBottomOf="@+id/frozen_tom_card"
+                    app:layout_constraintEnd_toEndOf="parent">
+
+                    <ImageView
+                        android:id="@+id/sleeping_tom"
+                        android:layout_width="94dp"
+                        android:layout_height="100dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/spy_tom"
+                        android:translationY="-25dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/sleeping_tom_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:fontFamily="@font/ibmplexsansarabic_semibold"
+                        android:gravity="center_vertical"
+                        android:text="Sleeping Tom"
+                        android:textColor="#1F1F1E"
+                        android:textSize="@dimen/_18sp"
+                        android:translationY="-10dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/sleeping_tom" />
+
+                    <TextView
+                        android:id="@+id/sleeping_tom_description"
+                        android:layout_width="wrap_content"
+                        android:layout_height="54dp"
+                        android:fontFamily="@font/ibmplexsansarabic_regular"
+                        android:gravity="center"
+                        android:text="Sleeps all day, dreams about cheese."
+                        android:textColor="#969799"
+                        android:textSize="@dimen/_12sp"
+                        android:translationY="-22dp"
+                        app:layout_constraintEnd_toEndOf="@+id/sleeping_tom_title"
+                        app:layout_constraintHorizontal_bias="0.505"
+                        app:layout_constraintStart_toStartOf="@+id/sleeping_tom_title"
+                        app:layout_constraintTop_toBottomOf="@+id/sleeping_tom_title" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:translationY="-12dp"
+                        app:layout_constraintEnd_toEndOf="@+id/sleeping_tom_description"
+                        app:layout_constraintStart_toStartOf="@+id/sleeping_tom_description"
+                        app:layout_constraintTop_toBottomOf="@+id/sleeping_tom_description">
+
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="106dp"
+                            android:layout_height="30dp"
+                            android:layout_gravity="start"
+                            app:cardBackgroundColor="#E9F6FB"
+                            app:cardCornerRadius="8dp"
+                            app:cardElevation="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toStartOf="@+id/filterButton"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:layout_width="16dp"
+                                    android:layout_height="16dp"
+                                    android:layout_marginStart="10dp"
+                                    android:src="@drawable/money_bag_01"
+                                    android:tint="#03578A" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="4dp"
+                                    android:fontFamily="@font/ibmplexsansarabic_medium"
+                                    android:text="5  cheeses"
+                                    android:textColor="#03578A"
+                                    android:textSize="@dimen/_12sp" />
+                            </LinearLayout>
+                        </androidx.cardview.widget.CardView>
+
+                        <Button
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="@dimen/_8dp"
+                            android:background="@drawable/shoping_design"
+                            android:drawableStart="@drawable/add_to_cart_icon"
+                            android:drawableTint="#03578A"
+                            android:paddingStart="7dp" />
+                    </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>
